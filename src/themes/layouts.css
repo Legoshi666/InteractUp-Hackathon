@@ -1,0 +1,139 @@
+/* Layout changes for each direction. Same markup, different arrangement. */
+.hero { background: var(--color-canvas); color: var(--color-copy); padding-block: 40px; }
+.hero-grid { display: grid; gap: 40px 24px; align-items: center; }
+.hero-copy, .hero-board { min-width: 0; }
+.hero-board { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+.board-stack { display: grid; gap: 16px; }
+.stage { background: var(--color-canvas); color: var(--color-copy); margin-block: calc(var(--sec-y) / 2); }
+.foot { background: var(--color-canvas); color: var(--color-copy); border-top: 1px solid var(--color-line); }
+.sec-head { container-type: inline-size; }
+.sec-head p { margin-top: 16px; }
+.feed { display: grid; border-top: 1px solid var(--color-line); }
+.feed > li { border-bottom: 1px solid var(--color-line); padding-block: 24px; }
+.archive-grid { --cols: 4; }
+@media (min-width: 1024px) {
+  .hero { padding-block: 72px; }
+  .hero-grid { grid-template-columns: 7fr 5fr; column-gap: 48px; }
+  .archive-grid { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+}
+
+/* Native checkboxes follow the band they sit on */
+[data-theme='midnight'] .stage { color-scheme: light; }
+:is([data-theme='commons'], [data-theme='civic']) .stage { color-scheme: dark; }
+[data-theme] .stage .surface { color-scheme: light; }
+[data-theme='midnight'] .stage .surface { color-scheme: dark; }
+
+/* 1. Midnight Stage: one hard-edged spotlight, and a fully lit booth */
+[data-theme='midnight'] .mark { color: var(--color-link); }
+[data-theme='midnight'] .hero { background: radial-gradient(circle at 50% calc(100% - 210px), #1b1b21 0 219px, transparent 220px) var(--color-canvas); }
+[data-theme='midnight'] .poster-mount { padding: 0; border: 0; rotate: none; }
+[data-theme='midnight'] .hero-stats { border-block: 1px solid var(--color-line); }
+@media (min-width: 1024px) {
+  [data-theme='midnight'] .hero { background: radial-gradient(circle at calc(50% + 372px) 50%, #1b1b21 0 319px, transparent 320px) var(--color-canvas); }
+  [data-theme='midnight'] .hero-board { padding-inline: 32px; }
+}
+
+/* 2. Campus Paper: a magazine cover headline over a row of posters, titles beside their standfirst */
+[data-theme='paper'] .mark { text-decoration: underline; text-decoration-color: var(--color-mark); text-decoration-thickness: 0.07em; text-underline-offset: 0.13em; text-decoration-skip-ink: auto; }
+[data-theme='paper'] .display { padding-bottom: 0.12em; }
+[data-theme='paper'] .poster-mount { rotate: none; border: 0; padding: 0; }
+[data-theme='paper'] .hero-stats { border-block: 1px solid var(--color-line); }
+[data-theme='paper'] .section { border-top: 1px solid var(--color-line); }
+[data-theme='paper'] .section.wrap { max-width: 1240px; padding-inline: 0; width: calc(100% - 40px); }
+[data-theme='paper'] .router { gap: 0; border-top: 1px solid var(--color-line); }
+[data-theme='paper'] .router-item { border-width: 0 0 1px; border-color: var(--color-line); border-radius: 0; background: transparent; }
+[data-theme='paper'] .pill { border-width: 0 0 1px; background: transparent; }
+[data-theme='paper'] .pill[aria-pressed='true'] { background: var(--color-solid); }
+@container (min-width: 880px) {
+  [data-theme='paper'] .sec-in { display: grid; grid-template-columns: 8fr 4fr; gap: 48px; align-items: end; }
+  [data-theme='paper'] .sec-in p { margin: 0 0 6px; }
+}
+@media (min-width: 640px) { [data-theme='paper'] .section.wrap { width: calc(100% - 64px); } }
+@media (min-width: 1024px) {
+  [data-theme='paper'] .section.wrap { width: calc(100% - 96px); }
+  [data-theme='paper'] .hero-grid { grid-template-columns: 5fr 7fr; align-items: start; row-gap: 56px; }
+  [data-theme='paper'] .hero-copy { display: contents; }
+  [data-theme='paper'] .display { grid-column: 1 / -1; }
+  [data-theme='paper'] .hero-text { margin-top: 0; grid-column: 1; border-top: 1px solid var(--color-line); padding-top: 24px; }
+  [data-theme='paper'] .hero-board { grid-column: 2; grid-template-columns: repeat(3, 1fr); }
+  [data-theme='paper'] .board-stack { display: contents; }
+  [data-theme='paper'] .archive-grid { --cols: 3; }
+}
+
+/* 3. Youth Zine: taped-up posters first, black rules and hard shadows, dense spacing */
+[data-theme='zine'] .mark { background: linear-gradient(transparent 25%, var(--color-mark) 25% 92%, transparent 92%); padding-inline: 0.1em; margin-inline: -0.1em; }
+[data-theme='zine'] .border-line { border-width: 2px; }
+[data-theme='zine'] .border-line:is(.border-t, .border-t-2) { border-width: 2px 0 0; }
+[data-theme='zine'] .border-line:is(.border-b, .border-b-2) { border-width: 0 0 2px; }
+[data-theme='zine'] .border-line:is(.border-y, .border-y-2) { border-width: 2px 0; }
+[data-theme='zine'] .card, [data-theme='zine'] .field, [data-theme='zine'] .pill, [data-theme='zine'] .tag { border: 2px solid #111; }
+[data-theme='zine'] .btn-primary, [data-theme='zine'] .btn-secondary { border-color: #111; box-shadow: 3px 3px 0 #111; }
+[data-theme='zine'] :is(.btn-primary, .btn-secondary):hover { box-shadow: 1px 1px 0 #111; translate: 2px 2px; }
+[data-theme='zine'] :is(.btn-primary, .btn-secondary):active { box-shadow: none; translate: 3px 3px; }
+[data-theme='zine'] .tag { background: #ffe600; color: #111; }
+[data-theme='zine'] .day-row { border-width: 0 0 2px; }
+[data-theme='zine'] .site-header { border-bottom-width: 2px; }
+[data-theme='zine'] .poster-mount { border: 2px solid #111; box-shadow: 5px 5px 0 #111; }
+[data-theme='zine'] .stage { border-block: 2px solid #111; }
+[data-theme='zine'] .foot { border-top: 2px solid #111; }
+[data-theme='zine'] .topic-card { border: 2px solid #111; box-shadow: 6px 6px 0 #111; }
+[data-theme='zine'] .scorecard { border: 2px solid #111; }
+[data-theme='zine'] .hero-stats { border: 2px solid #111; background: #fff; box-shadow: 5px 5px 0 #111; padding-inline: 20px; }
+[data-theme='zine'] .router-item { border: 2px solid #111; }
+[data-theme='zine'] .router-item[data-on] { background: #ffe600; }
+[data-theme='zine'] .router-item[data-on] :is(.btn-ghost, .text-mute) { color: #111; }
+[data-theme='zine'] .feed { border: 0; gap: 16px; }
+[data-theme='zine'] .feed > li { border: 2px solid #111; background: #fff; padding: 20px; }
+[data-theme='zine'] .archive-grid > li:nth-child(3n + 1) .poster-mount { rotate: -1.2deg; }
+[data-theme='zine'] .archive-grid > li:nth-child(3n + 2) .poster-mount { rotate: 0.9deg; }
+[data-theme='zine'] .sec-head .t-title { border-bottom: 2px solid #111; padding-bottom: 12px; }
+@media (min-width: 1024px) {
+  [data-theme='zine'] .hero-grid { grid-template-columns: 5fr 7fr; }
+  [data-theme='zine'] .hero-board { order: -1; }
+}
+
+/* 4. Electric Commons: everything sits in rounded cards, the booth is an inset panel */
+[data-theme='commons'] .mark { color: var(--color-link); }
+[data-theme='commons'] .hero-board { background: #fff; border: 1px solid var(--color-rule); border-radius: 20px; padding: 16px; }
+[data-theme='commons'] .poster-mount { rotate: none; border: 0; padding: 0; border-radius: 10px; overflow: hidden; }
+[data-theme='commons'] .hero-stats { background: #fff; border: 1px solid var(--color-rule); border-radius: var(--r-card); padding-inline: 20px; }
+[data-theme='commons'] .stage { width: calc(100% - 24px); max-width: 1320px; margin-inline: auto; border-radius: 24px; }
+[data-theme='commons'] .feed { border: 0; gap: 12px; }
+[data-theme='commons'] .feed > li { border: 1px solid var(--color-rule); border-radius: var(--r-card); background: #fff; padding: 20px; }
+[data-theme='commons'] .pill { background: #fff; border-color: #94a3b8; }
+[data-theme='commons'] .pill[aria-pressed='true'] { background: var(--color-solid); }
+[data-theme='commons'] .btn-secondary:not(:hover) { background: var(--color-card); }
+[data-theme='commons'] .stage .pill { background: transparent; }
+[data-theme='commons'] .surface .pill:not([aria-pressed='true']) { background: #fff; }
+[data-theme='commons'] .border-t-2.border-line { border-top-width: 1px; }
+@media (min-width: 1024px) {
+  [data-theme='commons'] .hero { padding-block: 48px; }
+  [data-theme='commons'] .hero-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* 5. Civic Prestige: deep forest opening band with the figures set into its edge */
+[data-theme='civic'] .mark { text-decoration: underline; text-decoration-color: var(--color-mark); text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
+[data-theme='civic'] .display { padding-bottom: 0.1em; }
+[data-theme='civic'] .hero { padding-bottom: 112px; }
+[data-theme='civic'] .poster-mount { rotate: none; border: 0; padding: 6px; }
+[data-theme='civic'] .hero-stats { background: var(--color-card); border: 1px solid var(--color-rule); border-radius: var(--r-card); padding-inline: 24px; margin-top: -72px; position: relative; }
+[data-theme='civic'] .sec-in { border-top: 1px solid var(--color-line); padding-top: 24px; }
+[data-theme='civic'] .feed { border-top: 0; }
+[data-theme='civic'] .feed > li { border-color: var(--color-rule); }
+@media (min-width: 1024px) {
+  [data-theme='civic'] .hero { padding-block: 88px 152px; }
+  [data-theme='civic'] .hero-grid { grid-template-columns: 8fr 4fr; }
+  [data-theme='civic'] .hero-board { grid-template-columns: 1fr; }
+  [data-theme='civic'] .board-stack > .poster-mount { display: none; }
+  [data-theme='civic'] .hero-board > .poster-mount { max-width: 260px; }
+  [data-theme='civic'] .archive-grid { --cols: 3; }
+  [data-theme='civic'] .hero-stats { padding-inline: 32px; }
+}
+
+/* Interest Router as a contents list for Campus Paper */
+@media (min-width: 1024px) {
+  [data-theme='paper'] .router { grid-template-columns: 1fr; min-height: 0; }
+  [data-theme='paper'] .router-item .router-btn { flex-direction: row; align-items: center; height: auto; padding: 20px 0; font-size: 1.75rem; }
+  [data-theme='paper'] .router-item .router-btn svg { width: 40px; height: 40px; margin: 0; }
+  [data-theme='paper'] .router-item [role='region'] > div { padding: 0 0 32px; }
+}

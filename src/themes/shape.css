@@ -1,0 +1,51 @@
+/* Type, corners, borders, shadows and spacing for each direction */
+[data-theme='midnight'] {
+  color-scheme: dark;
+  --f-head: 'Plus Jakarta Sans Variable', system-ui, sans-serif; --f-body: 'Inter Variable', system-ui, sans-serif; --f-ui: var(--f-body); --head-axes: normal;
+  --display-size: clamp(2.5rem, 1.1rem + 5.4vw, 5.5rem); --display-weight: 800; --display-leading: 1; --display-track: -0.045em;
+  --title-size: clamp(1.875rem, 1.35rem + 2vw, 3.25rem); --title-weight: 800; --title-leading: 1.08; --title-track: -0.035em;
+  --card-size: 1.25rem; --card-weight: 700; --card-track: -0.015em; --num-size: clamp(2.25rem, 1.6rem + 2.4vw, 4rem); --num-sm: clamp(1.625rem, 0.9rem + 2.8vw, 3.5rem);
+  --body-size: 1.0625rem; --body-leading: 1.6; --lead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --r-card: 6px; --r-modal: 10px; --r-btn: 6px; --r-pill: 6px; --r-tag: 3px; --r-field: 6px; --bw-btn: 1px; --btn-weight: 700; --btn2-bg: transparent;
+  --sh-card: none; --sh-float: 0 24px 64px rgb(0 0 0 / 0.7); --sec-y: 88px; --block-gap: 44px;
+}
+[data-theme='paper'] {
+  color-scheme: light;
+  --f-head: 'Fraunces Variable', Georgia, serif; --f-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif; --f-ui: var(--f-body); --head-axes: 'opsz' 24;
+  --display-size: clamp(2.5rem, 0.6rem + 7.2vw, 7rem); --display-weight: 800; --display-leading: 0.98; --display-track: -0.035em;
+  --title-size: clamp(1.875rem, 1.2rem + 2.6vw, 3.75rem); --title-weight: 750; --title-leading: 1.06; --title-track: -0.025em;
+  --card-size: 1.375rem; --card-weight: 700; --card-track: -0.01em; --num-size: clamp(2.5rem, 1.7rem + 2.8vw, 4.5rem); --num-sm: clamp(1.75rem, 1rem + 2.8vw, 3.75rem);
+  --body-size: 1.0625rem; --body-leading: 1.7; --lead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --r-card: 0px; --r-modal: 0px; --r-btn: 2px; --r-pill: 2px; --r-tag: 2px; --r-field: 0px; --bw-btn: 1px; --btn-weight: 700; --btn2-bg: transparent;
+  --sh-card: none; --sh-float: 0 20px 60px rgb(24 24 27 / 0.2); --sec-y: 120px; --block-gap: 64px;
+}
+[data-theme='zine'] {
+  color-scheme: light;
+  --f-head: 'Space Grotesk Variable', system-ui, sans-serif; --f-body: 'DM Sans Variable', system-ui, sans-serif; --f-ui: 'Space Grotesk Variable', system-ui, sans-serif; --head-axes: normal;
+  --display-size: clamp(2.625rem, 1.1rem + 6vw, 5.75rem); --display-weight: 700; --display-leading: 1; --display-track: -0.05em;
+  --title-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem); --title-weight: 700; --title-leading: 1; --title-track: -0.045em;
+  --card-size: 1.3125rem; --card-weight: 700; --card-track: -0.025em; --num-size: clamp(2.375rem, 1.7rem + 2.6vw, 4.25rem); --num-sm: clamp(1.625rem, 0.9rem + 2.8vw, 3.5rem);
+  --body-size: 1.0625rem; --body-leading: 1.5; --lead-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --r-card: 0px; --r-modal: 0px; --r-btn: 0px; --r-pill: 0px; --r-tag: 0px; --r-field: 0px; --bw-btn: 2px; --btn-weight: 700; --btn2-bg: var(--color-card);
+  --sh-card: 5px 5px 0 #111; --sh-float: 8px 8px 0 #111; --sec-y: 64px; --block-gap: 32px;
+}
+[data-theme='commons'] {
+  color-scheme: light;
+  --f-head: 'Bricolage Grotesque Variable', system-ui, sans-serif; --f-body: 'Inter Variable', system-ui, sans-serif; --f-ui: var(--f-body); --head-axes: normal;
+  --display-size: clamp(2.375rem, 1.35rem + 4vw, 4.5rem); --display-weight: 700; --display-leading: 1.02; --display-track: -0.035em;
+  --title-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.625rem); --title-weight: 700; --title-leading: 1.1; --title-track: -0.025em;
+  --card-size: 1.1875rem; --card-weight: 650; --card-track: -0.01em; --num-size: clamp(2rem, 1.5rem + 1.8vw, 3.25rem); --num-sm: clamp(1.625rem, 1rem + 2vw, 2.75rem);
+  --body-size: 1rem; --body-leading: 1.6; --lead-size: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --r-card: 14px; --r-modal: 20px; --r-btn: 10px; --r-pill: 999px; --r-tag: 6px; --r-field: 10px; --bw-btn: 1px; --btn-weight: 600; --btn2-bg: var(--color-card);
+  --sh-card: none; --sh-float: 0 16px 48px rgb(15 23 42 / 0.2); --sec-y: 56px; --block-gap: 28px;
+}
+[data-theme='civic'] {
+  color-scheme: light;
+  --f-head: 'Newsreader Variable', Georgia, serif; --f-body: 'DM Sans Variable', system-ui, sans-serif; --f-ui: var(--f-body); --head-axes: normal;
+  --display-size: clamp(2.625rem, 1.4rem + 4.9vw, 5.25rem); --display-weight: 500; --display-leading: 1.02; --display-track: -0.025em;
+  --title-size: clamp(2rem, 1.45rem + 2.1vw, 3.375rem); --title-weight: 500; --title-leading: 1.08; --title-track: -0.018em;
+  --card-size: 1.4375rem; --card-weight: 600; --card-track: -0.005em; --num-size: clamp(2.375rem, 1.7rem + 2.5vw, 4rem); --num-sm: clamp(1.75rem, 1rem + 2.8vw, 3.5rem);
+  --body-size: 1.0625rem; --body-leading: 1.65; --lead-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --r-card: 4px; --r-modal: 6px; --r-btn: 4px; --r-pill: 4px; --r-tag: 3px; --r-field: 4px; --bw-btn: 1px; --btn-weight: 700; --btn2-bg: transparent;
+  --sh-card: none; --sh-float: 0 20px 56px rgb(13 40 24 / 0.28); --sec-y: 96px; --block-gap: 48px;
+}
